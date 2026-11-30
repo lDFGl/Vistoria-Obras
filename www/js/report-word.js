@@ -1,5 +1,5 @@
 /* report-word.js
-   Geração do relatório em Word (docx). Os contratos saem na ordem IM/OM → NA → PI → NI. */
+   Geração do relatório em Word (docx). Os contratos mantêm a ordem de cadastro. */
 async function word(){const bak=S.c,model=ReportModel.buildReportModel(S,CR);S.c=model.contracts;try{return await wordGen()}finally{S.c=bak}}
 async function wordGen(){try{
 const D=window.docx;if(!D){toast('Biblioteca Word não carregou (verifique a conexão)');return}
