@@ -1,5 +1,5 @@
 /* report-pdf.js
-   Geração do relatório em PDF (jsPDF + autoTable). Os contratos saem na ordem IM/OM → NA → PI → NI. */
+   Geração do relatório em PDF (jsPDF + autoTable). Os contratos mantêm a ordem de cadastro. */
 function pdf(){const bak=S.c,model=ReportModel.buildReportModel(S,CR);S.c=model.contracts;try{return pdfGen()}catch(e){console.error(e);toast('Erro ao gerar PDF: '+(e&&e.message||e))}finally{S.c=bak}}
 function pdfGen(){if(!window.jspdf||!window.jspdf.jsPDF){toast('Biblioteca de PDF não carregou (verifique a conexão)');return}
  if(!S.c.length){toast('Nenhum contrato para gerar o relatório');return}
