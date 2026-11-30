@@ -1,5 +1,5 @@
 /* state.js
-   Estado da aplicação (S), persistência no localStorage, cálculo de notas e ordenação dos contratos. */
+   Estado da aplicação (S), persistência no localStorage e cálculo de notas. */
 let S,cur=0,tab='chk',arm=0;
 
 // Estado inicial: metadados padrão e lista vazia para evitar misturar demonstrações com auditorias reais.
@@ -29,7 +29,7 @@ function tot(){const x=ReportModel.calcTotals(S.c,CR);return{r:x.results,q:x.q,n
 function normCR(){S.c=(S.c||[]).map(c=>{c.s=Array.from({length:CR.length},(_,i)=>(c.s&&c.s[i])||'A');return c})}
 function normTI(){const m=S.m;m.ti=Object.assign({sec4:[],sec5:[],sec6:[],lim:[],rex:[],concl:[]},m.ti||{});Object.keys(m.ti).forEach(k=>{m.ti[k]=Array.isArray(m.ti[k])?m.ti[k]:[]});if(Array.isArray(m.imgs)&&m.imgs.length){m.ti.sec4=m.ti.sec4.concat(m.imgs);m.imgs=[]}}
 const hi=k=>((S.m.ti||{})[k]||[]).length>0;
-// ordem de exibição dos contratos no relatório: IM/OM -> NA -> PI -> NI (dentro de cada grupo, ordem de cadastro)
+// Ordem dos contratos permanece a ordem de cadastro; não depende do resultado.
 const RK=c=>{const l=calc(c).lv;return l=='I'?0:l=='A'?1:l=='P'?2:3};
 const ordIdx=()=>ReportModel.orderedIndices(S.c,CR);
 const sortedC=()=>ReportModel.buildReportModel(S,CR).contracts;
