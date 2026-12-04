@@ -19,3 +19,5 @@ test('critérios informativos com peso zero não alteram a nota do contrato',()=
  assert.equal(after.lv,before.lv);
  assert.equal(withInformational[3][2],0);
 });
+
+test('descrição da constatação muda conforme o resultado, sem alterar o critério positivo',()=>{const k=['med','Planilhas de controle gerencial da medição coerentes',2,'Planilhas de controle gerencial da medição incoerentes.','Reconciliar os valores.'];assert.equal(M.criterionDescription(k,'I',''), 'Planilhas de controle gerencial da medição coerentes');assert.equal(M.criterionDescription(k,'N',''), 'Planilhas de controle gerencial da medição incoerentes.');assert.equal(M.criterionDescription(k,'P',''), 'Planilhas de controle gerencial da medição incoerentes.');assert.equal(M.criterionDescription(k,'N','Diferença de R$ 500'), 'Planilhas de controle gerencial da medição incoerentes. — Diferença de R$ 500')});
