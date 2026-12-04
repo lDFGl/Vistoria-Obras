@@ -4,7 +4,7 @@
 'use strict';
 const text=value=>String(value??'').trim();
 const number=(value,label,index)=>{
-  if(typeof value==='number'&&Number.isFinite(value))return value;
+  if(typeof value==='number'&&Number.isFinite(value)&&value>=0)return value;
   const raw=text(value);
   if(!raw)throw new Error(label+' ausente no registro '+(index+1));
   // Aceita números JSON e valores monetários em formato brasileiro.
