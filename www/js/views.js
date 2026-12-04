@@ -4,7 +4,7 @@ const imgBox=k=>{const a=(S.m.ti&&S.m.ti[k])||[];return`<div class="f" style="ma
 
 function render(){const T=tot(),m=S.m,sectionStates={};document.querySelectorAll('[data-section-key]').forEach(el=>sectionStates[el.dataset.sectionKey]=el.open);
 $('#app').innerHTML=`<header><h1>Auditoria Interna · Checklist de Medição<small>${esc(m.ai)} · ${esc(m.obra)} · ${esc(m.mes)}</small></h1>
-<button class="btn" data-a="exp">Exportar dados</button><label class="btn">Importar<input type="file" accept=".json" data-a="imp" hidden></label>
+<button class="btn" data-a="exp">Exportar backup</button><label class="btn">Importar contratos<input type="file" accept=".json,application/json" data-a="impcontracts" hidden></label><label class="btn">Restaurar backup<input type="file" accept=".json,application/json" data-a="imp" hidden></label>
 <button class="btn p" data-a="doc">Gerar Word</button><button class="btn p" data-a="pdf">Gerar PDF</button></header>
 <nav>${[['chk','Checklist por contrato'],['qg','Quadro geral'],['pl','Planos de ação (tópico 11)'],['cf','Dados do relatório']].map(([k,n])=>`<button data-a="tab" data-v="${k}" class="${tab==k?"on":""}">${n}</button>`).join('')}</nav>
 <main>${tab=='chk'?vChk(T):tab=='qg'?vQg(T):tab=='pl'?vPl():vCf()}</main>`;document.querySelectorAll('[data-section-key]').forEach(el=>{if(Object.prototype.hasOwnProperty.call(sectionStates,el.dataset.sectionKey))el.open=sectionStates[el.dataset.sectionKey]})}
