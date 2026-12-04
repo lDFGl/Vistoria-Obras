@@ -12,6 +12,32 @@ document.addEventListener('change',e=>{const t=e.target,c=S.c[cur];
  if('reportImg' in t.dataset){const files=[...t.files],key=t.dataset.reportImg;normTI();const arr=S.m.ti[key]=S.m.ti[key]||[];let done=0;files.forEach(file=>{const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const max=key=='sec4'?1400:1000,scale=Math.min(1,max/Math.max(im.width,im.height));const cv=document.createElement('canvas');cv.width=Math.round(im.width*scale);cv.height=Math.round(im.height*scale);const ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);ctx.drawImage(im,0,0,cv.width,cv.height);arr.push({name:file.name,data:cv.toDataURL('image/jpeg',.78),w:cv.width,h:cv.height});if(++done===files.length){save();render();toast(files.length+' imagem(ns) do relatório adicionada(s)')}};im.src=rd.result};rd.readAsDataURL(file)});t.value='';return}
  if('img' in t.dataset){const files=[...t.files];c.imgs=c.imgs||[];let done=0;files.forEach(file=>{const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const max=1100,scale=Math.min(1,max/Math.max(im.width,im.height));const cv=document.createElement('canvas');cv.width=Math.round(im.width*scale);cv.height=Math.round(im.height*scale);const ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);ctx.drawImage(im,0,0,cv.width,cv.height);c.imgs.push({name:file.name,data:cv.toDataURL('image/jpeg',.72),w:cv.width,h:cv.height});if(++done===files.length){save();render();toast(files.length+' imagem(ns) adicionada(s)')}};im.src=rd.result};rd.readAsDataURL(file)});t.value='';return}
 
+ if(t.dataset.a=='impcontracts'){
+  const file=t.files&&t.files[0];t.value='';
+  if(!file){toast('Selecione um arquivo JSON de contratos');return}
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const imported=ContractImport.parse(r.result,CR.length);
+      const existing=new Set(S.c.map(c=>String(c.ct??'').trim()).filter(Boolean));
+      const seen=new Set();const fresh=[];
+      imported.forEach(contract=>{
+        const key=String(contract.ct).trim();
+        if(existing.has(key)||seen.has(key))return;
+        seen.add(key);fresh.push(contract);
+      });
+      if(!fresh.length){toast('Nenhum contrato novo: todos os números já estão cadastrados.');return}
+      if(!confirm('Foram identificados '+fresh.length+' contrato(s) novo(s) e '+(imported.length-fresh.length)+' duplicado(s). Os novos serão adicionados ao final da lista, sem alterar os contratos existentes. Deseja continuar?'))return;
+      const previous=S;
+      S.c=S.c.concat(fresh);
+      if(!save()){S=previous;return}
+      cur=Math.max(0,S.c.length-fresh.length);tab='chk';arm=0;render();
+      toast(fresh.length+' contrato(s) importado(s) com sucesso.');
+    }catch(x){console.error(x);toast('Importação cancelada: '+(x.message||'JSON inválido')+'. Os dados atuais foram preservados.')}
+  };
+  r.onerror=()=>toast('Não foi possível ler o arquivo. Os dados atuais foram preservados.');
+  r.readAsText(file);return
+ }
  if(t.dataset.a=='imp'){
   const file=t.files&&t.files[0];t.value='';
   if(!file){toast('Selecione um arquivo JSON');return}
