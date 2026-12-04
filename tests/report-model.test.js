@@ -8,3 +8,14 @@ test('modelo não altera array original nem códigos legados',()=>{const a=[c('n
 test('totais consolidados permanecem coerentes',()=>{const a=[c('im',['I','I','I','I','I']),c('pi',['P','P','P','P','P']),c('ni',['N','N','N','N','N']),c('na',['A','A','A','A','A'])],t=M.calcTotals(a,criteria);assert.deepEqual(t.q,{I:1,P:1,N:1,A:1});assert.equal(t.n,3);assert.equal(t.pts,1.65);assert.equal(t.idx,1.65/3)});
 
 test('validação central aceita backup válido e rejeita estrutura/código inválido',()=>{const good={m:{},c:[c('ok',['I','O','A','P','N'])],p:{}};assert.equal(M.validateBackup(good).valid,true);assert.equal(M.validateBackup({...good,c:[c('bad',['I','Z','A','P','N'])]}).valid,false);assert.equal(M.validateBackup({}).valid,false);assert.equal(M.validateBackup({c:[{status:'IPNA'}]}).valid,true)});
+
+test('critérios informativos com peso zero não alteram a nota do contrato',()=>{
+ const weighted=[['base','Critério pontuado',1]];
+ const withInformational=[...weighted,['fis','Análise fiscal',0],['trb','Documentação trabalhista SSELCOM',0],['hom','Homologação de fornecedores SSELCOM',0]];
+ const contract=c('fornecedor',['I','N','P','A']);
+ const before=M.calcContract(contract,weighted);
+ const after=M.calcContract(contract,withInformational);
+ assert.equal(after.p,before.p);
+ assert.equal(after.lv,before.lv);
+ assert.equal(withInformational[3][2],0);
+});
