@@ -70,5 +70,13 @@
     "constatacao": "Documentação trabalhista obrigatória incompleta ou vencida.",
     "recomendacao": "Bloquear a liberação da empresa para atuar na obra enquanto houver documentação trabalhista obrigatória pendente ou vencida, condicionando-a à regularização.",
     "setor": "SUP / ENG / DHO"
+  },
+  {
+    "chave": "hom",
+    "pergunta": "Homologação de fornecedores (SSELCOM)",
+    "peso": 0,
+    "constatacao": "Fornecedor sem homologação no SSELCOM ou com homologação desatualizada.",
+    "recomendacao": "Verificar a homologação do fornecedor no SSELCOM e manter a evidência de aprovação e sua validade disponível para consulta antes da contratação e durante a execução dos serviços.",
+    "setor": "SUP / ENG"
   }
 ]
