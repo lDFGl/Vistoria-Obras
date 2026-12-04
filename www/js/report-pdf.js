@@ -40,7 +40,7 @@ function pdfGen(){if(!window.jspdf||!window.jspdf.jsPDF){toast('Biblioteca de PD
  NP();H('8. CONSTATAÇÕES DA AUDITORIA');
  S.c.forEach((c,j)=>{if(j>0)NP();const r=T.r[j];TB({head:[['Item','Serviço/Terceirizada','Valor medido']],body:[['8.'+(j+1),c.f+' (contrato '+c.ct+')',R$(c.v)]]});
   P('Resultado da Auditoria Interna:',1);
-  TB({body:ReportModel.sortCriteriaForContract(c,CR).map(({k,i})=>[LB[c.s[i]],k[1]+(c.o[k[0]]?' — '+c.o[k[0]]:'')]),lc:0,columnStyles:{0:{cellWidth:36,halign:'center'}}});
+  TB({body:ReportModel.sortCriteriaForContract(c,CR).map(({k,i})=>[LB[c.s[i]],ReportModel.criterionDescription(k,c.s[i],c.o[k[0]])]),lc:0,columnStyles:{0:{cellWidth:36,halign:'center'}}});
   const rc=CR.map((k,i)=>({k,i})).filter(x=>c.s[x.i]=='P'||c.s[x.i]=='N');P('Recomendação da AI:',1);
   rc.forEach((x,i)=>{const p=S.p[x.k[0]]||{};if(p.causa)P('Causa provável: '+p.causa);if(p.risco)P('Risco / efeito potencial: '+p.risco);P(['I','II','III','IV','V','VI','VII','VIII','IX'][i]+'. '+(p.rec||x.k[4]))});
   if(!rc.length)P('I. Processo sem pendências.');
