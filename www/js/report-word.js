@@ -54,7 +54,7 @@ const MK={I:['✔','00B050'],O:['✔','00B050'],P:['⚠','FFC000'],N:['X','FF000
 const s8=[H1('8. CONSTATAÇÕES DA AUDITORIA')];
 S.c.forEach((c,j)=>{const r=T.r[j];if(j>0)s8.push(pa('',{pb:true,af:0}));
  s8.push(tb([900,6138,2600],[{h:1,c:[hd('Item:',900),hd('Serviço/Terceirizada:',6138),hd('Valor Medido:',2600)]},[ce([pa([new Bookmark({id:'ct'+j,children:[tr('8.'+(j+1),{b:1,s:24})]})],{a:ctr,af:0})],900),ce(c.f+' (contrato '+c.ct+')',6138,{b:1}),ce(R$(c.v),2600,cb)]]),sp(),pa('Resultado da Auditoria Interna:',{b:1}));
- ReportModel.sortCriteriaForContract(c,CR).forEach(({k,i})=>{const[g,col]=MK[c.s[i]];s8.push(pa([tr(g,{b:1,c:col,f:'Segoe UI Symbol'}),tr(' - '+k[1]+(c.o[k[0]]?' — '+c.o[k[0]]:'')+';')],{af:60}))});
+ ReportModel.sortCriteriaForContract(c,CR).forEach(({k,i})=>{const[g,col]=MK[c.s[i]];s8.push(pa([tr(g,{b:1,c:col,f:'Segoe UI Symbol'}),tr(' - '+ReportModel.criterionDescription(k,c.s[i],c.o[k[0]])+';')],{af:60}))});
  const rc=CR.map((k,i)=>({k,i})).filter(x=>c.s[x.i]=='P'||c.s[x.i]=='N');s8.push(pa('Recomendação da AI:',{b:1,bf:160}));
  rc.forEach((x,i)=>{const p=S.p[x.k[0]]||{};if(p.causa)s8.push(pa('Causa provável: '+p.causa,{a:AL.JUSTIFIED,af:60}));if(p.risco)s8.push(pa('Risco / efeito potencial: '+p.risco,{a:AL.JUSTIFIED,af:60}));s8.push(pa(RM[i]+'. '+(p.rec||x.k[4]),{a:AL.JUSTIFIED,af:80}));});
  if(!rc.length)s8.push(pa('I. Processo sem pendências.',{a:AL.JUSTIFIED,af:80}));
