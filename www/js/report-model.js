@@ -6,6 +6,7 @@ function calcContract(c,criteria){let n=0,d=0;(criteria||[]).forEach((k,i)=>{con
 function calcTotals(contracts,criteria){const results=(contracts||[]).map(c=>calcContract(c,criteria)),q={I:0,P:0,N:0,A:0};results.forEach(x=>q[x.lv]++);const n=q.I+q.P+q.N,pts=q.I+.65*q.P;return{results,q,n,pts,idx:n?pts/n:0,total:(contracts||[]).reduce((a,c)=>a+(Number(c.t)||0),0),measured:(contracts||[]).reduce((a,c)=>a+(Number(c.v)||0),0)}}
 function orderedIndices(contracts,criteria){return(contracts||[]).map((_,i)=>i)}
 function sortCriteriaForContract(contract,criteria){return(criteria||[]).map((k,i)=>({k,i,rank:rank((contract.s||[])[i])})).sort((a,b)=>a.rank-b.rank||a.i-b.i)}
+function criterionDescription(k,status,observation){const base=(status==='N'||status==='P')?(k[3]||k[1]):k[1];return base+(observation?' — '+observation:'')}
 function validateBackup(candidate){
  const s=candidate&&candidate.app==='Vistoria-Obras'&&candidate.data?candidate.data:candidate;
  if(!s||typeof s!=='object'||Array.isArray(s)||!Array.isArray(s.c)||(s.m!=null&&(typeof s.m!=='object'||Array.isArray(s.m)))||(s.p!=null&&(typeof s.p!=='object'||Array.isArray(s.p))))return{valid:false,message:'Estrutura de backup incompatível'};
