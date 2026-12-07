@@ -20,5 +20,5 @@ function validateBackup(candidate){
  return{valid:true,message:''}
 }
 function buildReportModel(state,criteria){const source=state&&Array.isArray(state.c)?state.c:[],indices=orderedIndices(source,criteria),contracts=indices.map(i=>source[i]),totals=calcTotals(source,criteria),positions=[];indices.forEach((si,p)=>positions[si]=p+1);return{meta:state&&state.m||{},contracts,sourceIndices:indices,positions,totals,criteriaFor:c=>sortCriteriaForContract(c,criteria)}}
-const api={STATUS_ORDER,STATUS_SYMBOL,STATUS_LABEL,rank,calcContract,calcTotals,orderedIndices,sortCriteriaForContract,validateBackup,buildReportModel};root.ReportModel=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
+const api={STATUS_ORDER,STATUS_SYMBOL,STATUS_LABEL,rank,calcContract,calcTotals,orderedIndices,sortCriteriaForContract,criterionDescription,validateBackup,buildReportModel};root.ReportModel=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
