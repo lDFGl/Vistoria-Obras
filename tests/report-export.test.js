@@ -165,10 +165,11 @@ test('criterios.json tem chaves únicas, campos obrigatórios e pesos numéricos
   assert.match(data,/Chave de critério ausente ou duplicada/);
   assert.match(data,/Peso inválido no critério/);
 });
-test('dados antigos são migrados da chave aud1 para a chave exclusiva',()=>{
+test('dados antigos são migrados para a chave exclusiva de sete critérios',()=>{
   const state=fs.readFileSync(path.join(__dirname,'../www/js/state.js'),'utf8');
-  assert.match(state,/Reliability\.readStorage\(localStorage,LEGACY_LS_KEY,CR\.length\)/);
-  assert.match(state,/Reliability\.writeStorage\(localStorage,LS_KEY,legacy\.state\)/);
+  assert.match(state,/Reliability\.readStorage\(localStorage,PREVIOUS_LS_KEY,10\)/);
+  assert.match(state,/Reliability\.readStorage\(localStorage,LEGACY_LS_KEY,10\)/);
+  assert.match(state,/Reliability\.writeStorage\(localStorage,LS_KEY,stored\.state\)/);
 });
 test('seções do formulário preservam estado aberto/fechado durante renderização',()=>{
   const views=fs.readFileSync(path.join(__dirname,'../www/js/views.js'),'utf8');
