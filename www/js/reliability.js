@@ -36,7 +36,10 @@ function normalizeState(input,criteriaCount){
   s.m.rex=s.m.rex||'';s.m.concl=s.m.concl||'';s.m.imp=s.m.imp||'Alto';s.m.prb=s.m.prb||'Extremo';
   s.c=s.c.map(c=>{
     const raw=Array.isArray(c.s)?c.s:(typeof c.s==='string'?Array.from(c.s):(typeof c.status==='string'?Array.from(c.status):[]));
-    const statuses=count===null?raw:raw.slice(0,count);
+    let statuses=count===null?raw:raw.slice(0,count);
+    // Migração explícita da estrutura antiga de 10 itens para os 7 critérios atuais.
+    // O critério de valores foi reavaliado e fica NA para evitar reaproveitar marcações de controles distintos.
+    if(count===7&&raw.length===10)statuses=[raw[0]||'A',raw[1]||'A','A',raw[6]||'A',raw[7]||'A',raw[8]||'A',raw[9]||'A'];
     if(count!==null)while(statuses.length<count)statuses.push('A');
     const out=Object.assign({f:'',ct:'',t:0,v:0,o:{},ac:{},imgs:[]},c);
     out.s=statuses;delete out.status;
