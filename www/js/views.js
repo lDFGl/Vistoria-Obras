@@ -11,7 +11,7 @@ $('#app').innerHTML=`<header><h1>Auditoria Interna · Checklist de Medição<sma
 
 function vChk(T){const c=S.c[cur];if(!c)return '<div class="card">Nenhum contrato. <p><button class="btn" data-a="add">+ Contrato</button></p></div>';
  const r=T.r[cur];
-  const recs=CR.map((k,i)=>[k,i]).filter(([k,i])=>c.s[i]=='P'||c.s[i]=='N'),P=posOf();
+  const recs=CR.map((k,i)=>[k,i]).filter(([k,i])=>['O','P','N'].includes(c.s[i])),P=posOf();
   return`<div class="grid"><div class="card list">${ordIdx().map(j=>{const x=S.c[j];return`<div class="it ${j==cur?'on':''}" data-a="sel" data-v="${j}"><b>8.${P[j]}</b><span class="n">${esc(x.f)}</span></div>`}).join('')}<button class="btn" style="width:100%;margin-top:6px" data-a="add">+ Contrato</button></div>
 <div class="card"><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:200px"><b>8.${P[cur]}</b> · Contrato <input class="i" data-f="ct" style="width:90px;display:inline-block" value="${esc(c.ct)}"></div>
 <div style="text-align:right"><div class="big">${r.p==null?'—':pc(r.p)}</div><span class="tag t${r.lv}">${LB[r.lv]} – ${NM[r.lv]||'Não avaliado'}</span></div></div>
