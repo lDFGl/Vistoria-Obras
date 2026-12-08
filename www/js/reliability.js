@@ -50,7 +50,7 @@ function normalizeState(input,criteriaCount){
     return out;
   });
   s.p=s.p&&typeof s.p==='object'&&!Array.isArray(s.p)?s.p:{};
-  if(count===7&&s.c.some(c=>Array.isArray(c.s)&&c.s.length===7)&&Array.isArray(source.c)&&source.c.some(c=>Array.isArray(c.s)&&c.s.length===10)){
+  if(count===7&&s.c.some(c=>Array.isArray(c.s)&&c.s.length===7)&&Array.isArray(source.c)&&source.c.some(c=>(Array.isArray(c.s)?c.s.length:typeof c.s==='string'?c.s.length:0)===10)){
     const old=s.p;s.p={adt:old.adt||{},qdc:old.qdc||{},fis:old.fis||{},trb:old.trb||{},hom:old.hom||{}};
     if(old.val)s.p.ctr=old.val; // antigo critério de cadastro/contrato
     // O novo critério de coerência de valores exige avaliação e plano próprios.
