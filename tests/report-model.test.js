@@ -21,3 +21,14 @@ test('critérios informativos com peso zero não alteram a nota do contrato',()=
 });
 
 test('descrição da constatação muda conforme o resultado, sem alterar o critério positivo',()=>{const k=['med','Planilhas de controle gerencial da medição coerentes',2,'Planilhas de controle gerencial da medição incoerentes.','Reconciliar os valores.'];assert.equal(M.criterionDescription(k,'I',''), 'Planilhas de controle gerencial da medição coerentes');assert.equal(M.criterionDescription(k,'N',''), 'Planilhas de controle gerencial da medição incoerentes.');assert.equal(M.criterionDescription(k,'P',''), 'Planilhas de controle gerencial da medição incoerentes.');assert.equal(M.criterionDescription(k,'N','Diferença de R$ 500'), 'Planilhas de controle gerencial da medição incoerentes. — Diferença de R$ 500')});
+test('migração de dez critérios preserva os itens correspondentes e exige nova avaliação de valores',()=>{
+ const R=require('../www/js/reliability.js');
+ const old={m:{},c:[c('legado',['I','O','N','P','I','N','O','I','P','N'])],p:{}};
+ const migrated=R.normalizeState(old,7);
+ assert.deepEqual(migrated.c[0].s,['I','O','A','O','I','P','N']);
+});
+test('OM gera constatação de oportunidade, mas mantém pontuação integral',()=>{
+ const k=['qdc','Quadro de Concorrência anexado e aprovado',1,'Quadro de Concorrência ausente ou incompleto.','Anexar QDC aprovado.'];
+ assert.equal(M.criterionDescription(k,'O',''),k[3]);
+ assert.equal(M.calcContract(c('om',['O']),[k]).p,1);
+});
