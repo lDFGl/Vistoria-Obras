@@ -41,7 +41,7 @@ function pdfGen(){if(!window.jspdf||!window.jspdf.jsPDF){toast('Biblioteca de PD
  S.c.forEach((c,j)=>{if(j>0)NP();const r=T.r[j];TB({head:[['Item','Serviço/Terceirizada','Valor medido']],body:[['8.'+(j+1),c.f+' (contrato '+c.ct+')',R$(c.v)]]});
   P('Resultado da Auditoria Interna:',1);
   TB({body:ReportModel.sortCriteriaForContract(c,CR).map(({k,i})=>[LB[c.s[i]],ReportModel.criterionDescription(k,c.s[i],c.o[k[0]])]),lc:0,columnStyles:{0:{cellWidth:36,halign:'center'}}});
-  const rc=CR.map((k,i)=>({k,i})).filter(x=>c.s[x.i]=='P'||c.s[x.i]=='N');P('Recomendação da AI:',1);
+  const rc=CR.map((k,i)=>({k,i})).filter(x=>['O','P','N'].includes(c.s[x.i]));P('Recomendação da AI:',1);
   rc.forEach((x,i)=>{const p=S.p[x.k[0]]||{};if(p.causa)P('Causa provável: '+p.causa);if(p.risco)P('Risco / efeito potencial: '+p.risco);P(['I','II','III','IV','V','VI','VII','VIII','IX'][i]+'. '+(p.rec||x.k[4]))});
   if(!rc.length)P('I. Processo sem pendências.');
   if((c.imgs||[]).length){P('Evidências fotográficas:',1);IMGS('',c.imgs)}
@@ -56,6 +56,6 @@ function pdfGen(){if(!window.jspdf||!window.jspdf.jsPDF){toast('Biblioteca de PD
   body.push([(body.length/2+1)+' '+(p.s??k[5]),k[3]+(p.causa?' Causa provável: '+p.causa:'')+(p.risco?' Risco / efeito potencial: '+p.risco:''),(p.rec||k[4])+' Itens afetados: '+a.join(', ')+'.',p.z||'—',p.t||'Pendente']);
   body.push([{content:'PLANO DE AÇÃO DO SETOR AUDITADO: '+(p.x||''),colSpan:5,styles:{fillColor:[236,240,246],minCellHeight:22}}])});
  (S.m.pa||[]).forEach(e=>{if(!(e.c||e.r||e.x))return;body.push([(body.length/2+1)+' '+(e.s||'—'),e.c||'',(e.r||'')+(e.a?' Itens afetados: '+e.a+'.':''),e.z||'—',e.t||'Pendente']);body.push([{content:'PLANO DE AÇÃO DO SETOR AUDITADO: '+(e.x||''),colSpan:5,styles:{fillColor:[236,240,246],minCellHeight:22}}])});
- body.length?TB({head:[['Item / Setor','Constatação','Recomendação da Auditoria Interna','Prazo','Status']],body,columnStyles:{0:{cellWidth:62},3:{cellWidth:45},4:{cellWidth:55}}}):P('Sem constatações PI/NI.');
+ body.length?TB({head:[['Item / Setor','Constatação','Recomendação da Auditoria Interna','Prazo','Status']],body,columnStyles:{0:{cellWidth:62},3:{cellWidth:45},4:{cellWidth:55}}}):P('Sem constatações OM/PI/NI.');
  const n=d.getNumberOfPages(),lgW=36*LG.w/LG.h;for(let i=1;i<=n;i++){d.setPage(i);const pageW=d.internal.pageSize.getWidth(),pageHeight=d.internal.pageSize.getHeight();d.setFillColor(19,92,108);d.rect(0,0,pageW,62,'F');d.rect(0,pageHeight-30,pageW,30,'F');d.addImage(IMG.logo,'PNG',M,13,lgW,36);d.setTextColor(255).setFont('helvetica','bold').setFontSize(8);d.text(m.ai+' '+m.tema,pageW-M,22,{align:'right'});d.text('AUDITORIA INTERNA',pageW-M,34,{align:'right'});d.text(m.mes.toUpperCase(),pageW-M,46,{align:'right'});d.text('Página '+i,centerX(),pageHeight-10,{align:'center'})}
  dl(safeFilePart(m.ai)+'-'+safeFilePart(m.tema)+'.pdf',d.output('arraybuffer'))}
