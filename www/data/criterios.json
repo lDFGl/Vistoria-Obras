@@ -10,7 +10,7 @@
   {
     "chave": "adt",
     "pergunta": "Adendo formalizado e disponibilizado no ERP (Sienge/Mega)",
-    "peso": 2,
+    "peso": 1,
     "constatacao": "Adendo assinado não está formalizado ou disponibilizado no ERP.",
     "recomendacao": "Formalizar todo adendo assinado e registrá-lo no ERP antes do Boletim de Medição; manter relatório consolidado dos adendos acordados entre obra, terceirizado e Suprimentos.",
     "setor": "ENG / SUP"
