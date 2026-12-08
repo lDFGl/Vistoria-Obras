@@ -31,7 +31,7 @@ function vQg(T){return`<div class="kpi"><div class="card"><div class="w">Nível 
 <div class="card sc"><table><tr><th>Controles internos</th><th>Qtd</th><th>Pontos</th></tr><tr><td>Implementados (IM)</td><td>${T.q.I}</td><td>${T.q.I}</td></tr><tr><td>Parcialmente implementados (PI)</td><td>${T.q.P}</td><td>${(T.q.P*0.65).toFixed(2)}</td></tr><tr><td>Não implementados (NI)</td><td>${T.q.N}</td><td>0</td></tr><tr><td>Não avaliados / não aplicáveis (NA)</td><td>${T.q.A}</td><td>0</td></tr></table></div></div>
 <p class="w">Cálculo: (${T.pts.toFixed(2)} ÷ ${T.n}) × 100 = ${pc(T.idx)}. Contrato: IM ≥ 80% · PI ≥ 50% · NI &lt; 50%.</p></div>`}
 
-function vPl(){const it=CR.map((k,i)=>[k,i,aff(i)]).filter(x=>x[2].length);if(!it.length)return'<div class="card">Sem constatações: nenhum item PI/NI.</div>';
+function vPl(){const it=CR.map((k,i)=>[k,i,aff(i)]).filter(x=>x[2].length);if(!it.length)return'<div class="card">Sem constatações: nenhum item OM/PI/NI.</div>';
  return it.map(([k,i,a],n)=>{const p=S.p[k[0]]||{};return`<div class="card" style="margin-bottom:10px"><b>${n+1}. ${esc(k[3])}</b> ${k[2]?'':'<span class="tag tP">ALERTA</span>'}
 <p><b>Recomendação da AI:</b> ${esc(p.rec||k[4])}<br><b>Itens afetados:</b> ${a.join(', ')}</p>
 <div class="meta">
