@@ -7,8 +7,9 @@ const seed=()=>({m:JSON.parse(JSON.stringify(SEED_META)),c:[],p:{}});
 function initState(){
   let stored=Reliability.readStorage(localStorage,LS_KEY,CR.length);
   if(!stored.state&&!stored.error){
-    const legacy=Reliability.readStorage(localStorage,LEGACY_LS_KEY,CR.length);
-    if(legacy.state){stored=legacy;const migrated=Reliability.writeStorage(localStorage,LS_KEY,legacy.state);if(migrated.ok)toast('Dados locais anteriores migrados para a chave exclusiva desta aplicação.');}
+    const previous=Reliability.readStorage(localStorage,PREVIOUS_LS_KEY,10);
+    const legacy=previous.state?previous:Reliability.readStorage(localStorage,LEGACY_LS_KEY,10);
+    if(legacy.state){stored={state:Reliability.normalizeState(legacy.state,CR.length),error:null};const migrated=Reliability.writeStorage(localStorage,LS_KEY,stored.state);if(migrated.ok)toast('Dados anteriores migrados para a estrutura de sete critérios. O item de valores de medição foi marcado como não avaliado para nova validação.');}
   }
   S=stored.state||seed();
   if(stored.error)toast('Não foi possível carregar os dados salvos. A aplicação iniciou um relatório vazio; recupere um backup antes de continuar.');
@@ -34,5 +35,5 @@ const RK=c=>{const l=calc(c).lv;return l=='I'?0:l=='A'?1:l=='P'?2:3};
 const ordIdx=()=>ReportModel.orderedIndices(S.c,CR);
 const sortedC=()=>ReportModel.buildReportModel(S,CR).contracts;
 const posOf=()=>ReportModel.buildReportModel(S,CR).positions;
-const aff=i=>{const P=posOf();return S.c.map((c,j)=>[c,j]).filter(([c])=>c.s[i]=='P'||c.s[i]=='N').map(([c,j])=>P[j]).sort((a,b)=>a-b).map(n=>'8.'+n)};
+const aff=i=>{const P=posOf();return S.c.map((c,j)=>[c,j]).filter(([c])=>['O','P','N'].includes(c.s[i])).map(([c,j])=>P[j]).sort((a,b)=>a-b).map(n=>'8.'+n)};
 function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),3500)}
