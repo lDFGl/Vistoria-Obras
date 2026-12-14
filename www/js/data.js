@@ -29,7 +29,7 @@ async function loadData(){
     if(typeof o.peso!=='number'||!Number.isFinite(o.peso)||o.peso<0)throw new Error('Peso inválido no critério '+o.chave+'.');
   });
   // critério: [chave, pergunta, peso, constatação, recomendação, setor]
-  CR=cr.map(o=>[o.chave,o.pergunta,o.peso,o.constatacao,o.recomendacao,o.setor]);
+  CR=cr.map(o=>[o.chave,o.pergunta,o.peso,o.constatacao,o.recomendacao,o.setor,o.opcoesNI||[o.constatacao]]);
   TX=tx;MG=mg;SEED_META=meta;SEED_CONTRACTS=ct;
   const files={logo:'logo/logo.png',I:'logo/status/im.png',O:'logo/status/om.png',P:'logo/status/pi.png',N:'logo/status/ni.png',A:'logo/status/na.png'};
   await Promise.all(Object.entries(files).map(async([k,p])=>{IMG[k]=await getDataURL(p)}));
