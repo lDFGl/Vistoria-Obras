@@ -40,4 +40,4 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{border:1px solid 
 .photo{height:116px}
 .photo img{height:100%;object-fit:cover}
 
-.finding-field{margin:8px 0 6px;color:var(--t)!important}.finding-field textarea{margin-top:4px;min-height:58px;border-color:var(--ni)!important;background:rgba(198,47,47,.035)!important}
+.finding-field{margin:8px 0 6px;color:var(--t)!important}.finding-field select{margin-top:4px;border-color:var(--ni)!important;background:var(--bg)!important;min-height:38px}
