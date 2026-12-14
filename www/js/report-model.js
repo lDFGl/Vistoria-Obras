@@ -7,6 +7,7 @@ function calcTotals(contracts,criteria){const results=(contracts||[]).map(c=>cal
 function orderedIndices(contracts,criteria){return(contracts||[]).map((_,i)=>i)}
 function sortCriteriaForContract(contract,criteria){return(criteria||[]).map((k,i)=>({k,i,rank:rank((contract.s||[])[i])})).sort((a,b)=>a.rank-b.rank||a.i-b.i)}
 function criterionDescription(k,status,observation,selectedFinding){const base=(status==='O'||status==='N'||status==='P')?(k[3]||k[1]):k[1];const finding=['O','P','N'].includes(status)&&String(selectedFinding||'').trim()?String(selectedFinding).trim():base;return finding+(observation?' — '+observation:'')}
+function summarizeCriterionFindings(k,index,contracts){const counts=new Map();(contracts||[]).forEach(c=>{const status=(c.s||[])[index];if(!['O','P','N'].includes(status))return;const text=criterionDescription(k,status,c.o&&c.o[k[0]],c.ni&&c.ni[k[0]]);counts.set(text,(counts.get(text)||0)+1)});return Array.from(counts,([text,count])=>({text,count}))}
 function validateBackup(candidate){
  const s=candidate&&candidate.app==='Vistoria-Obras'&&candidate.data?candidate.data:candidate;
  if(!s||typeof s!=='object'||Array.isArray(s)||!Array.isArray(s.c)||(s.m!=null&&(typeof s.m!=='object'||Array.isArray(s.m)))||(s.p!=null&&(typeof s.p!=='object'||Array.isArray(s.p))))return{valid:false,message:'Estrutura de backup incompatível'};
@@ -20,5 +21,5 @@ function validateBackup(candidate){
  return{valid:true,message:''}
 }
 function buildReportModel(state,criteria){const source=state&&Array.isArray(state.c)?state.c:[],indices=orderedIndices(source,criteria),contracts=indices.map(i=>source[i]),totals=calcTotals(source,criteria),positions=[];indices.forEach((si,p)=>positions[si]=p+1);return{meta:state&&state.m||{},contracts,sourceIndices:indices,positions,totals,criteriaFor:c=>sortCriteriaForContract(c,criteria)}}
-const api={STATUS_ORDER,STATUS_SYMBOL,STATUS_LABEL,rank,calcContract,calcTotals,orderedIndices,sortCriteriaForContract,criterionDescription,validateBackup,buildReportModel};root.ReportModel=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
+const api={STATUS_ORDER,STATUS_SYMBOL,STATUS_LABEL,rank,calcContract,calcTotals,orderedIndices,sortCriteriaForContract,criterionDescription,summarizeCriterionFindings,validateBackup,buildReportModel};root.ReportModel=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
