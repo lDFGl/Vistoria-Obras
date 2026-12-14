@@ -5,7 +5,12 @@
     "peso": 1,
     "constatacao": "Contrato original assinado não está disponibilizado no ERP, ou o adendo foi lançado indevidamente como contrato.",
     "recomendacao": "Cadastrar no ERP o contrato original assinado, corrigindo o adendo lançado como contrato, e conciliar o saldo contratual com as medições já pagas.",
-    "setor": "ENG / SUP"
+    "setor": "ENG / SUP",
+    "opcoesNI": [
+      "Contrato original assinado ausente no ERP.",
+      "Contrato disponibilizado no ERP, porém sem assinatura das partes.",
+      "Adendo lançado indevidamente como contrato."
+    ]
   },
   {
     "chave": "adt",
@@ -13,7 +18,11 @@
     "peso": 1,
     "constatacao": "Adendo assinado não está formalizado ou disponibilizado no ERP.",
     "recomendacao": "Formalizar todo adendo assinado e registrá-lo no ERP antes do Boletim de Medição; manter relatório consolidado dos adendos acordados entre obra, terceirizado e Suprimentos.",
-    "setor": "ENG / SUP"
+    "setor": "ENG / SUP",
+    "opcoesNI": [
+      "Adendo não formalizado ou sem assinatura das partes.",
+      "Adendo assinado, porém não disponibilizado no ERP."
+    ]
   },
   {
     "chave": "val",
@@ -21,7 +30,12 @@
     "peso": 2,
     "constatacao": "Há divergência entre o preço unitário previsto no contrato e o valor lançado no Boletim de Medição.",
     "recomendacao": "Lançar sempre o valor presente em contrato, não o enviado pelo fornecedor; a planilha de saldos deve refletir contrato e adendos do ERP. Conferir a descrição do serviço medido antes de aprovar o Boletim de Medição.",
-    "setor": "ENG / SUP"
+    "setor": "ENG / SUP",
+    "opcoesNI": [
+      "Valor medido divergente do valor previsto no contrato.",
+      "Preço unitário lançado no Boletim de Medição divergente do contrato.",
+      "Descrição do serviço medido divergente do contrato."
+    ]
   },
   {
     "chave": "qdc",
@@ -29,7 +43,12 @@
     "peso": 1,
     "constatacao": "Quadro de Concorrência ausente, incompleto ou sem justificativa de exceção aprovada.",
     "recomendacao": "Emitir justificativa de exceção aprovada em nível gerencial/Diretoria e anexá-la ao Sienge; criar trava sistêmica que impeça contrato ou 1ª medição sem QDC aprovado.",
-    "setor": "SUP"
+    "setor": "SUP",
+    "opcoesNI": [
+      "Quadro de Concorrência ausente.",
+      "Quadro de Concorrência incompleto.",
+      "Ausência de justificativa de exceção aprovada."
+    ]
   },
   {
     "chave": "fis",
@@ -37,7 +56,11 @@
     "peso": 0,
     "constatacao": "Análise fiscal ausente ou desatualizada no ERP.",
     "recomendacao": "Disponibilizar e manter atualizada a análise fiscal do fornecedor no Sienge.",
-    "setor": "SUP"
+    "setor": "SUP",
+    "opcoesNI": [
+      "Análise fiscal ausente no ERP.",
+      "Análise fiscal desatualizada no ERP."
+    ]
   },
   {
     "chave": "trb",
@@ -45,7 +68,11 @@
     "peso": 0,
     "constatacao": "Documentação trabalhista obrigatória incompleta ou vencida no SSelcom.",
     "recomendacao": "Bloquear a liberação da empresa para atuar na obra enquanto houver documentação trabalhista obrigatória pendente ou vencida, condicionando-a à regularização.",
-    "setor": "SUP / ENG / DHO"
+    "setor": "SUP / ENG / DHO",
+    "opcoesNI": [
+      "Documentação trabalhista obrigatória incompleta no SSelcom.",
+      "Documentação trabalhista obrigatória vencida no SSelcom."
+    ]
   },
   {
     "chave": "hom",
@@ -53,6 +80,11 @@
     "peso": 0,
     "constatacao": "Cadastro ou documentação de homologação do fornecedor ausente, incompleto ou aguardando aprovação no SSelcom.",
     "recomendacao": "Implementar trava sistêmica no Sienge, impedindo novas contratações, emissões de Pedidos de Compra (PC) e formalizações contratuais com fornecedores sem homologação vigente e devidamente aprovada. Formalizar também o fluxo de aprovação dos documentos por Suprimentos, com responsáveis e prazo definidos.",
-    "setor": "SUP / ENG"
+    "setor": "SUP / ENG",
+    "opcoesNI": [
+      "Cadastro de homologação do fornecedor ausente no SSelcom.",
+      "Documentação de homologação do fornecedor incompleta no SSelcom.",
+      "Homologação do fornecedor aguardando aprovação no SSelcom."
+    ]
   }
 ]
