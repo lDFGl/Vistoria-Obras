@@ -39,3 +39,5 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{border:1px solid 
 .photo-name{position:absolute;left:0;right:0;bottom:0;padding:3px 4px;background:rgba(0,0,0,.68);color:#fff;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .photo{height:116px}
 .photo img{height:100%;object-fit:cover}
+
+.finding-field{margin:8px 0 6px;color:var(--t)!important}.finding-field textarea{margin-top:4px;min-height:58px;border-color:var(--ni)!important;background:rgba(198,47,47,.035)!important}
