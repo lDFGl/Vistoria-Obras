@@ -2,7 +2,7 @@
    Eventos de clique/alteração, importação/exportação de dados e download de arquivos. */
 document.addEventListener('click',e=>{const rr=e.target.closest('[data-rmreportimg]');if(rr){const[k,i]=rr.dataset.rmreportimg.split(':');normTI();(S.m.ti[k]||[]).splice(+i,1);save();render();return}const ri=e.target.closest('[data-rmimg]');if(ri){const contract=S.c[cur];if(!contract)return;contract.imgs=contract.imgs||[];contract.imgs.splice(+ri.dataset.rmimg,1);save();render();return}const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,c=S.c[cur];
  if(a=='tab'){tab=b.dataset.v;arm=0}else if(a=='sel')cur=+b.dataset.v;else if(a=='st'){c.s[+b.dataset.i]=b.dataset.v}
- else if(a=='add'){S.c.push({f:'NOVO FORNECEDOR',ct:'',t:0,v:0,s:Array(CR.length).fill('A'),o:{},ac:{},imgs:[]});cur=S.c.length-1}
+ else if(a=='add'){S.c.push({f:'NOVO FORNECEDOR',ct:'',t:0,v:0,s:Array(CR.length).fill('A'),o:{},ni:{},imgs:[]});cur=S.c.length-1}
  else if(a=='del'){if(arm=='d'){S.c.splice(cur,1);cur=Math.max(0,cur-1);arm=0}else{arm='d';render();return}}
  else if(a=='clr'){if(arm=='c'){const stamp=new Date().toISOString().replace(/[:.]/g,'-');dl('backup-antes-de-novo-relatorio-'+stamp+'.json',Reliability.createBackup(S));S={m:JSON.parse(JSON.stringify(SEED_META)),c:[],p:{}};normTI();cur=0;arm=0}else{arm='c';render();return}}
  else if(a=='addpa'){S.m.pa.push({c:'',r:'',a:'',s:'',z:'',t:'Pendente',x:''})}else if(a=='delpa'){S.m.pa.splice(+b.dataset.v,1)}
@@ -57,7 +57,7 @@ document.addEventListener('change',e=>{const t=e.target,c=S.c[cur];
 }
  if(t.dataset.f){c[t.dataset.f]=['t','v'].includes(t.dataset.f)?+t.value||0:t.value;save();render();return}
  if(t.dataset.o){c.o[t.dataset.o]=t.value}
- else if(t.dataset.ac){c.ac=c.ac||{};c.ac[t.dataset.ac]=t.value}
+ else if(t.dataset.ni){c.ni=c.ni||{};if(t.value==='')delete c.ni[t.dataset.ni];else c.ni[t.dataset.ni]=t.value}
  else if(t.dataset.p){const[k,f]=t.dataset.p.split('.');(S.p[k]=S.p[k]||{})[f]=t.value}
  else if(t.dataset.xa){const[i,f]=t.dataset.xa.split('.');(S.m.pa[+i]=S.m.pa[+i]||{})[f]=t.value}else if(t.dataset.m){S.m[t.dataset.m]=t.value}else return;save()});
 
