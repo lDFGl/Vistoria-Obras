@@ -52,7 +52,7 @@ function pdfGen(){if(!window.jspdf||!window.jspdf.jsPDF){toast('Biblioteca de PD
  
  RT(m.concl);IMGS('concl');
  H('11. RESUMO DAS RECOMENDAÇÕES E PLANOS DE AÇÃO DO SETOR AUDITADO');
- const body=[];CR.forEach((k,i)=>{const a=aff(i);if(!a.length)return;const p=S.p[k[0]]||{};const findingText=S.c.map((c,j)=>({c,j})).filter(({c})=>['O','P','N'].includes(c.s[i])).map(({c,j})=>'8.'+(j+1)+': '+ReportModel.criterionDescription(k,c.s[i],c.o[k[0]],c.ni&&c.ni[k[0]])).join(' | ');
+ const body=[];CR.forEach((k,i)=>{const a=aff(i);if(!a.length)return;const p=S.p[k[0]]||{};const findingText=ReportModel.summarizeCriterionFindings(k,i,S.c).map(x=>x.text+' ('+x.count+' contratos)').join(' | ');
   body.push([(body.length/2+1)+' '+(p.s??k[5]),findingText+(p.causa?' Causa provável: '+p.causa:'')+(p.risco?' Risco / efeito potencial: '+p.risco:''),(p.rec||k[4])+' Itens afetados: '+a.join(', ')+'.',p.z||'—',p.t||'Pendente']);
   body.push([{content:'PLANO DE AÇÃO DO SETOR AUDITADO: '+(p.x||''),colSpan:5,styles:{fillColor:[236,240,246],minCellHeight:22}}])});
  (S.m.pa||[]).forEach(e=>{if(!(e.c||e.r||e.x))return;body.push([(body.length/2+1)+' '+(e.s||'—'),e.c||'',(e.r||'')+(e.a?' Itens afetados: '+e.a+'.':''),e.z||'—',e.t||'Pendente']);body.push([{content:'PLANO DE AÇÃO DO SETOR AUDITADO: '+(e.x||''),colSpan:5,styles:{fillColor:[236,240,246],minCellHeight:22}}])});
