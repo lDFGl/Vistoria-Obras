@@ -18,7 +18,7 @@ function initState(){
   S.m.pdfOrientation=S.m.pdfOrientation==='landscape'?'landscape':'portrait';
   S.m.rex=S.m.rex||'';S.m.concl=S.m.concl||'';S.m.imp=S.m.imp||'Alto';S.m.prb=S.m.prb||'Extremo';
   S.m.imgs=Array.isArray(S.m.imgs)?S.m.imgs:[];
-  S.c=(S.c||[]).map(c=>Object.assign({o:{},ac:{},imgs:[]},c,{o:c.o||{},ac:c.ac||{},imgs:Array.isArray(c.imgs)?c.imgs:[]}));
+  S.c=(S.c||[]).map(c=>Object.assign({o:{},ni:{},imgs:[]},c,{o:c.o||{},ni:c.ni&&typeof c.ni==='object'&&!Array.isArray(c.ni)?c.ni:{},imgs:Array.isArray(c.imgs)?c.imgs:[]}));
   S.p=S.p||{};normTI();normCR();
 }
 const save=()=>{const result=Reliability.writeStorage(localStorage,LS_KEY,S);if(!result.ok)toast('Não foi possível salvar os dados: memória do navegador cheia ou bloqueada. Exporte um backup e reduza as imagens.');return result.ok;};
