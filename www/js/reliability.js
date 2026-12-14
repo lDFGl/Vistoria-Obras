@@ -41,11 +41,11 @@ function normalizeState(input,criteriaCount){
     // O critério de valores foi reavaliado e fica NA para evitar reaproveitar marcações de controles distintos.
     if(count===7&&raw.length===10)statuses=[raw[0]||'A',raw[1]||'A','A',raw[6]||'A',raw[7]||'A',raw[8]||'A',raw[9]||'A'];
     if(count!==null)while(statuses.length<count)statuses.push('A');
-    const out=Object.assign({f:'',ct:'',t:0,v:0,o:{},ac:{},imgs:[]},c);
+    const out=Object.assign({f:'',ct:'',t:0,v:0,o:{},ni:{},imgs:[]},c);
     out.s=statuses;delete out.status;
     out.t=out.t===''?0:Number(out.t||0);out.v=out.v===''?0:Number(out.v||0);
     out.o=out.o&&typeof out.o==='object'&&!Array.isArray(out.o)?out.o:{};
-    out.ac=out.ac&&typeof out.ac==='object'&&!Array.isArray(out.ac)?out.ac:{};
+    out.ni=out.ni&&typeof out.ni==='object'&&!Array.isArray(out.ni)?out.ni:{};delete out.ac;
     out.imgs=Array.isArray(out.imgs)?out.imgs:[];
     return out;
   });
