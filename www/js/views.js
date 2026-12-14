@@ -22,7 +22,7 @@ ${(c.imgs||[]).length?`<div class="photos">${c.imgs.map((ph,i)=>`<div class="pho
 <div class="row"><b>Checklist de controles</b>
 ${CR.map((k,i)=>`<div class="row ${k[2]?'':'al'}"><b>${esc(k[1])}</b> <span class="w">${k[2]?'peso '+k[2]:'⚠ ALERTA — não influencia a nota'}</span>
 <div class="sb">${ReportModel.STATUS_ORDER.map(s=>`<button class="${s}${c.s[i]==s?' on':''}" data-a="st" data-i="${i}" data-v="${s}" title="${LB[s]}">${ReportModel.STATUS_SYMBOL[s]}</button>`).join('')}</div>
-${c.s[i]==="N"&&k[6]&&k[6].length?"<label class=\\"f finding-field\\">Selecione a deficiência identificada<select class=\\"i\\" data-ni=\\""+k[0]+"\\"><option value=\\"\\">Selecione uma opção...</option>"+k[6].map(op=>"<option value=\\""+esc(op)+"\\" "+(String(c.ni&&c.ni[k[0]]||"")===String(op)?"selected":"")+">"+esc(op)+"</option>").join("")+"</select></label>":""}<input class="i" placeholder="Evidência / observação" data-o="${k[0]}" value="${esc(c.o[k[0]])}"></div>`).join('')}
+${c.s[i]==="N"&&k[6]&&k[6].length?`<label class="f finding-field">Selecione a deficiência identificada<select class="i" data-ni="${k[0]}"><option value="">Selecione uma opção...</option>${k[6].map(op=>`<option value="${esc(op)}" ${String(c.ni&&c.ni[k[0]]||"")===String(op)?"selected":""}>${esc(op)}</option>`).join("")}</select></label>`:""}<input class="i" placeholder="Evidência / observação" data-o="${k[0]}" value="${esc(c.o[k[0]])}"></div>`).join('')}
 <div class="row"><b>Recomendações geradas</b>${recs.length?'<ol>'+recs.map(([k,i])=>`<li>${esc(k[4])}${k[2]?'':' <i>(alerta)</i>'}</li>`).join('')+'</ol>':'<p class="w">Processo sem pendências.</p>'}
 <button class="btn" data-a="del">${arm=='d'?'Confirmar exclusão?':'Remover este contrato'}</button></div></div>`}
 
