@@ -32,7 +32,7 @@ function vQg(T){return`<div class="kpi"><div class="card"><div class="w">Nível 
 <p class="w">Cálculo: (${T.pts.toFixed(2)} ÷ ${T.n}) × 100 = ${pc(T.idx)}. Contrato: IM ≥ 80% · PI ≥ 50% · NI &lt; 50%.</p></div>`}
 
 function vPl(){const it=CR.map((k,i)=>[k,i,aff(i)]).filter(x=>x[2].length);if(!it.length)return'<div class="card">Sem constatações: nenhum item OM/PI/NI.</div>';
- return it.map(([k,i,a],n)=>{const p=S.p[k[0]]||{};return`<div class="card" style="margin-bottom:10px"><b>${n+1}. ${esc(k[3])}</b> ${k[2]?'':'<span class="tag tP">ALERTA</span>'}
+ return it.map(([k,i,a],n)=>{const p=S.p[k[0]]||{};return`<div class="card" style="margin-bottom:10px"><b>${n+1}. ${esc(S.c.filter(c=>["O","P","N"].includes(c.s[i])).map((c,j)=>{const idx=S.c.indexOf(c);return "8."+(idx+1)+": "+ReportModel.criterionDescription(k,c.s[i],c.o[k[0]],c.ac&&c.ac[k[0]])}).join(" | ")||k[3])}</b> ${k[2]?'':'<span class="tag tP">ALERTA</span>'}
 <p><b>Recomendação da AI:</b> ${esc(p.rec||k[4])}<br><b>Itens afetados:</b> ${a.join(', ')}</p>
 <div class="meta">
 <label class="f">Causa provável (validar com evidências)<textarea class="i" rows="2" data-p="${k[0]}.causa">${esc(p.causa||'')}</textarea></label>
